@@ -1,0 +1,46 @@
+$(document).ready(function () {
+    var table = $('#ex3').DataTable({
+        dom: 'Bfrtip',
+        order: [],
+        pageLength: 100,
+        buttons: [
+            {
+                extend: 'print',
+                text: 'Print',
+                exportOptions: {
+                    columns: ':not(:first-child)' // Excludes the first column
+                }
+            },
+            {
+                extend: 'excel',
+                text: 'Excel',
+                exportOptions: {
+                    columns: ':not(:first-child)' // Excludes the first column
+                }
+            },
+            {
+                extend: 'colvis',
+                text: 'Columns Visibility',
+            }
+        ],
+        responsive: true,
+    });
+
+
+
+    function deleterow(ID) {
+        $.ajax({
+            type: 'post',
+            data: { pvals: ID },
+            url: 'delete.php',
+            success: function (json) {
+                $("#data").html(json);
+                alert("Data Deleted successfully!");
+                location.reload();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", status, error);
+                alert("Failed to delete the row. Please try again.");
+            }
+        });
+    }
